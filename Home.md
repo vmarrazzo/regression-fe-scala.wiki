@@ -1,6 +1,6 @@
 Welcome to the regression-fe-scala wiki!
 
-In these pages it will be described information about application topic :
+In these pages will be described information about application topic :
 
 * Usage scenarios
 * Requirements
