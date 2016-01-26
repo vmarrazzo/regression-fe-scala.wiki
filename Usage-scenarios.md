@@ -1,21 +1,30 @@
-#### Goals
-The application has the goals :
-* simplify regression test on front-end 
-* reading input test case from MS Excel 2007 workbook (IN) 
-* writing output test result into MS Excel 2007 workbook (OUT)
-* launching more browser instances to parallel verification
+#### Regression scenario
 
-Tests executed into regression are quite simple and they wait complete page loading before :
-* verify presence of [XPath](http://toolsqa.com/selenium-webdriver/choosing-effective-xpath/) described component
-* verify that page source contains a piece of text
+The application based on configuration creates a pool of browser instances where execute input test cases. When a single test ends the result is collected and prepared to be written into final document when all tests are executed or when timeout occurs (30 minutes).
 
-#### IN
-The IN document contains the regression set to be launched many times and in general its content is slowly variable in time. One row contains one test described by testing url and testing rule.
+#### Local browser
 
-#### OUT
-The OUT document will contains the regression outcome based on single scheduled iteration. One row contains if expected component/text was discovered into related testing url. This document is frequently changing so application save it tracking execution time to improve tracking.
+This is the simplest working scenario for application. It launches up to five local Firefox browser instance and spreads all input test cases over them.
 
-#### Local/Remote execution
-The application is based on Selenium and can execute test cases both local machine browser and via Selenium Grid (enabling via command line option). The SG is a service on which leans execution so its configuration is out-of-scope.
+```
+e.g.
+java -jar regression-fe-scala-assembly-0.1.0.jar --testfile SampleTestBook.xlsx --sheetname CustomerSheet
+```
 
- 
+#### Remote browser
+
+To lighten machine where application is executed, it's possible to demands to [Selenium Grid](http://www.seleniumhq.org/docs/07_selenium_grid.jsp#starting-selenium-grid) browser pool handling. The final report is always generated locally.
+
+```
+e.g.
+java -jar regression-fe-scala-assembly-0.1.0.jar --testfile SampleTestBook.xlsx --sheetname CustomerSheet --grid "http://192.168.1.5:4444/wd/hub"
+```
+
+#### Logging execution
+
+Generally the application log can be skipped (or demanded to developing activity like trouble shooting) but there are situation where a log detail can improve understanding of generated report. The logging library is *logback* and to enable logging is necessary to pass a logback compatible configuration.
+
+```
+e.g.
+java -jar regression-fe-scala-assembly-0.1.0.jar --testfile SampleTestBook.xlsx --sheetname CustomerSheet --logfile logbackConf.xml
+```
