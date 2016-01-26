@@ -23,6 +23,8 @@ This section describes the most used shell command during application developer.
 | sbt clean coverage it:test | as above with coverage report | available Selenium Grid* |
 | sbt assembly | build the "fat" release jar | |
 
+\* into test code is supposed a grid available @ "http://localhost:4444/wd/hub"
+
 #### Debug
 
 TBC
